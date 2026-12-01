@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APP Disclosure Assistant — Australian Automated Decision-Making Privacy Policy Drafting Aid</title>
+<meta name="description" content="A free, open-source, browser-only drafting aid to help Australian organisations prepare APP 1.7–1.9 automated decision-making disclosures for their privacy policy, commencing 10 December 2026. Not legal advice; not a compliance determination; not OAIC, NDIA, or Australian Government endorsed.">
+<meta name="author" content="The Steward, for Limitless Impact">
+<link rel="canonical" href="https://limitlessimpact.github.io/app-disclosure-assistant/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="APP Disclosure Assistant">
+<meta property="og:title" content="APP Disclosure Assistant — APP 1.7–1.9 Drafting Aid">
+<meta property="og:description" content="Free, open-source, browser-only tool to help Australian organisations draft APP 1.7–1.9 automated decision-making privacy policy disclosures. Not legal advice. Not OAIC, NDIA, or Australian Government endorsed.">
+<meta property="og:url" content="https://limitlessimpact.github.io/app-disclosure-assistant/">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="APP Disclosure Assistant — APP 1.7–1.9 Drafting Aid">
+<meta name="twitter:description" content="Free, open-source, browser-only tool to help Australian organisations draft APP 1.7–1.9 automated decision-making privacy policy disclosures. Not legal advice.">
+
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Critical CSS: avoid a flash of unstyled content before styles.css loads */
+  html{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f4f1ea;color:#1b2126;}
+  .skip-link{position:absolute;left:-999px;top:0;}
+  .skip-link:focus{left:0.5rem;top:0.5rem;}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "APP Disclosure Assistant",
+      "alternateName": "Australian Automated Decision-Making Disclosure Assistant",
+      "description": "A free, browser-only drafting aid that helps Australian organisations prepare APP 1.7–1.9 automated decision-making privacy policy disclosures. This tool is not legal advice and is not a determination of compliance, and is not OAIC, NDIA, or Australian Government endorsed.",
+      "url": "https://limitlessimpact.github.io/app-disclosure-assistant/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "isAccessibleForFree": true,
+      "license": "https://limitlessimpact.github.io/app-disclosure-assistant/LICENSE",
+      "publisher": { "@type": "Organization", "name": "The Steward, for Limitless Impact" }
+    },
+    {
+      "@type": "Organization",
+      "name": "Limitless Impact",
+      "url": "https://limitlessimpact.github.io/app-disclosure-assistant/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="notice-bar">
+    <p><strong>This is a conservative drafting aid only.</strong> It is not legal advice and is not a determination of compliance.</p>
+    <p>Uncertain answers should be resolved with legal counsel before an organisation relies on a draft disclosure.</p>
+    <p>This tool is not OAIC, NDIA, or Australian Government endorsed.</p>
+    <p>Built with AI assistance by The Steward, for Limitless Impact.</p>
+  </div>
+  <div class="hero">
+    <p class="mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="40" height="40" role="presentation" focusable="false">
+        <rect width="64" height="64" rx="12" fill="#1b3a4b"/>
+        <rect x="16" y="12" width="32" height="40" rx="3" fill="#f4f1ea"/>
+        <rect x="21" y="20" width="22" height="4" rx="2" fill="#1b3a4b"/>
+        <rect x="21" y="28" width="22" height="4" rx="2" fill="#1b3a4b"/>
+        <rect x="21" y="36" width="14" height="4" rx="2" fill="#1b3a4b"/>
+        <circle cx="46" cy="46" r="10" fill="#c97b2c"/>
+        <path d="M41.5 46.2 L44.8 49.5 L50.5 42.5" stroke="#f4f1ea" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </p>
+    <h1>APP Disclosure Assistant</h1>
+    <p class="tagline">A free drafting aid for Australian Privacy Principle (APP) 1.7–1.9 automated decision-making disclosures, commencing 10 December 2026.</p>
+    <p class="hero-sub">For Australian organisations that may be APP entities under the <em>Privacy Act 1988</em> (Cth) — not limited to any one sector. Everything runs in your browser; nothing is uploaded.</p>
+  </div>
+</header>
+
+<nav class="progress-nav" aria-label="Assistant steps">
+  <ol id="step-indicator">
+    <li><button type="button" class="step-btn" data-goto="1" aria-current="step">1. Applicability</button></li>
+    <li><button type="button" class="step-btn" data-goto="2">2. Inventory</button></li>
+    <li><button type="button" class="step-btn" data-goto="3">3. Draft</button></li>
+    <li><button type="button" class="step-btn" data-goto="4">4. Examples</button></li>
+    <li><button type="button" class="step-btn" data-goto="5">5. Export &amp; save</button></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+<!-- STEP 1 -->
+<section id="step-1" class="step-panel" aria-labelledby="step-1-heading">
+  <h2 id="step-1-heading">Step 1 — APP-entity applicability screener</h2>
+  <p class="step-intro">This conservative screener gives a provisional read only. It cannot determine, with legal certainty, whether your organisation is an APP entity. <strong>Confirm the result with legal counsel.</strong></p>
+
+  <form id="screener-form" novalidate>
+
+    <fieldset class="question">
+      <legend>1. Is the organisation an Australian Government agency (or otherwise an "agency" under the Privacy Act)?</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="q1" value="yes"> Yes</label>
+        <label><input type="radio" name="q1" value="no"> No</label>
+        <label><input type="radio" name="q1" value="unsure"> Unsure</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="question">
+      <legend>2. Has the organisation had an annual turnover of more than A$3,000,000 in any financial year?</legend>
+      <p class="helper">Under the Privacy Act, annual turnover includes all income from all sources, and does not include assets held, capital gains, or proceeds of capital sales. If the organisation has not operated for a whole financial year, use a projected full-year figure. See the official <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business" target="_blank" rel="noopener">OAIC Small business page</a> and <a href="https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-b-key-concepts" target="_blank" rel="noopener">Chapter B: Key concepts</a>.</p>
+      <div class="radio-row">
+        <label><input type="radio" name="q2" value="yes"> Yes</label>
+        <label><input type="radio" name="q2" value="no"> No</label>
+        <label><input type="radio" name="q2" value="unsure"> Unsure</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="question">
+      <legend>3. Even if turnover is A$3 million or less, does any official small-business exception likely apply?</legend>
+      <p class="helper">Regardless of turnover, a "small business operator" is still covered by the Privacy Act if any of the following official exceptions apply (Privacy Act s 6D; OAIC Small business page). Tick any that may apply — this is informational and feeds into the result below.</p>
+      <div class="checkbox-grid">
+        <label><input type="checkbox" name="exception" value="health_service"> Provides a health service and holds health information (other than only in employee records)</label>
+        <label><input type="checkbox" name="exception" value="trades_personal_info"> Trades in personal information (collects or discloses personal information for a benefit, service or advantage, other than with consent or as required/authorised by law)</label>
+        <label><input type="checkbox" name="exception" value="commonwealth_contractor"> Commonwealth contracted service provider</label>
+        <label><input type="checkbox" name="exception" value="tenancy_database"> Operator of a residential tenancy database</label>
+        <label><input type="checkbox" name="exception" value="credit_reporting_body"> Credit reporting body</label>
+        <label><input type="checkbox" name="exception" value="amlctf"> AML/CTF reporting entity (Anti-Money Laundering and Counter-Terrorism Financing Act 2006)</label>
+        <label><input type="checkbox" name="exception" value="employee_association"> Registered employee association (Fair Work (Registered Organisations) Act 2009)</label>
+        <label><input type="checkbox" name="exception" value="protection_ballots"> Conducts protection action ballots</label>
+        <label><input type="checkbox" name="exception" value="cdr_accredited"> Accredited under the Consumer Data Right system</label>
+        <label><input type="checkbox" name="exception" value="related_business"> Related to a business the Privacy Act covers</label>
+        <label><input type="checkbox" name="exception" value="prescribed_regulation"> Prescribed by the Privacy Regulation 2013</label>
+        <label><input type="checkbox" name="exception" value="opted_in"> Has opted in to be covered by the Privacy Act</label>
+      </div>
+      <p class="flag-note">The health-service exception also tends to catch some child-care and private education providers, because of the broad legal definition of "health service". <span class="verify-flag">[VERIFY WITH LEGAL COUNSEL]</span></p>
+
+      <label class="standalone-check">
+        <input type="checkbox" id="q3-unsure"> Unsure whether any of these exceptions applies
+      </label>
+
+      <div class="callout">
+        <label class="standalone-check">
+          <input type="checkbox" id="credit-tfn-warning"> We are a credit provider, and/or we handle credit information, and/or we handle tax file numbers
+        </label>
+        <p class="helper">Ticking this does <strong>not</strong> automatically classify the organisation as an APP entity. A small-business credit provider must still comply with Part IIIA credit reporting law, and handling tax file numbers can trigger separate obligations under the <em>Privacy (Tax File Number) Rule 2015</em>, regardless of APP-entity status. A credit reporting body is different again, and is always covered. <span class="verify-flag">[VERIFY WITH LEGAL COUNSEL]</span> about Part IIIA and/or the TFN Rule.</p>
+      </div>
+    </fieldset>
+
+    <fieldset class="question">
+      <legend>4. Is the organisation a State or Territory authority, or a prescribed State instrumentality?</legend>
+      <p class="helper">If yes, it is generally not an APP entity under the Commonwealth Privacy Act, though State or Territory privacy law may still apply.</p>
+      <div class="radio-row">
+        <label><input type="radio" name="q4" value="yes"> Yes</label>
+        <label><input type="radio" name="q4" value="no"> No</label>
+        <label><input type="radio" name="q4" value="unsure"> Unsure</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="question">
+      <legend>5. Organisation name <span class="optional-tag">(optional — used only for the draft heading)</span></legend>
+      <label for="org-name" class="sr-only">Organisation name</label>
+      <input type="text" id="org-name" name="org-name" placeholder="e.g. Example Pty Ltd (leave blank to use &quot;the organisation&quot;)" maxlength="200">
+    </fieldset>
+
+  </form>
+
+  <div id="screener-result" class="result-box" role="status" aria-live="polite"></div>
+
+  <details class="explainer">
+    <summary>Plain-English explanation of the $3 million threshold and exceptions</summary>
+    <p>Most individuals, partnerships, unincorporated associations and trusts with annual turnover of A$3,000,000 or less in every financial year are treated as "small business operators" and are generally <em>not</em> covered by the Privacy Act or the Australian Privacy Principles (APPs) — unless one of the official exceptions above applies. Agencies and organisations above the threshold (or caught by an exception) are generally "APP entities" and must comply with the APPs, including the new APP 1.7–1.9 automated decision-making disclosure requirements that commence on 10 December 2026.</p>
+    <p>This is a simplification. It is easy to miss an exception, miscalculate turnover, or misread a sector-specific rule. Read the official <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business" target="_blank" rel="noopener">OAIC Small business page</a> and <a href="https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-b-key-concepts" target="_blank" rel="noopener">Chapter B: Key concepts</a>, and confirm with legal counsel. This tool never states that every Australian business, or every NDIS provider, is automatically an APP entity.</p>
+  </details>
+</section>
+
+<!-- STEP 2 -->
+<section id="step-2" class="step-panel" aria-labelledby="step-2-heading" hidden>
+  <h2 id="step-2-heading">Step 2 — Automated decision inventory</h2>
+  <p class="step-intro">Add every computer program, tool, or system that could plausibly inform or make a decision about an individual. You can add, edit, or remove items at any time.</p>
+
+  <form id="item-form" class="item-form">
+    <input type="hidden" id="item-id">
+
+    <div class="field">
+      <label for="item-name">System or tool name</label>
+      <input type="text" id="item-name" required maxlength="200">
+    </div>
+
+    <div class="field">
+      <label for="item-description">Short description of what it does</label>
+      <textarea id="item-description" rows="2" maxlength="600"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="item-source">Source</label>
+      <select id="item-source">
+        <option value="in-house">In-house built</option>
+        <option value="third-party">Third-party product</option>
+        <option value="employee-tool">Employee-permitted or directed tool (e.g. a chatbot)</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <fieldset class="field">
+      <legend>Kinds of personal information used</legend>
+      <div class="checkbox-grid" id="pi-kinds-grid">
+        <label><input type="checkbox" value="identity"> Identity details</label>
+        <label><input type="checkbox" value="contact"> Contact details</label>
+        <label><input type="checkbox" value="dob"> Date of birth / age</label>
+        <label><input type="checkbox" value="financial"> Financial or payment information</label>
+        <label><input type="checkbox" value="transaction"> Transaction or account activity</label>
+        <label><input type="checkbox" value="location"> Location or IP address</label>
+        <label><input type="checkbox" value="employment"> Employment or education history</label>
+        <label><input type="checkbox" value="health"> Health information</label>
+        <label><input type="checkbox" value="disability"> Disability or support needs</label>
+        <label><input type="checkbox" value="biometric"> Biometric information or templates</label>
+        <label><input type="checkbox" value="criminal"> Criminal history</label>
+        <label><input type="checkbox" value="govid"> Government identifiers</label>
+        <label><input type="checkbox" value="inferences"> Inferences or scores generated about the person</label>
+        <label><input type="checkbox" value="other"> Other (specify)</label>
+      </div>
+      <label for="pi-other-text" class="sr-only">Other kind of personal information</label>
+      <input type="text" id="pi-other-text" placeholder="Describe the other kind of personal information" maxlength="200">
+    </fieldset>
+
+    <div class="field">
+      <label for="item-decision">Kind of decision or decision-related action</label>
+      <p class="helper">Example wording: "whether to approve, decline or place conditions on a refund"; "whether to shortlist an applicant for interview"; "the urgency score used to allocate an appointment slot".</p>
+      <textarea id="item-decision" rows="2" maxlength="400"></textarea>
+    </div>
+
+    <fieldset class="field">
+      <legend>Role of the computer program</legend>
+      <div class="radio-col">
+        <label><input type="radio" name="role" value="solely"> Makes the decision solely by operation of the computer program (APP 1.8(b))</label>
+        <label><input type="radio" name="role" value="substantial"> Does a thing substantially and directly related to making the decision — recommends, scores, ranks, flags, guides, or is otherwise a key factor with a direct connection (APP 1.8(c))</label>
+        <label><input type="radio" name="role" value="documentation"> Used only to document a decision already made by a human, not to facilitate decision-making (OAIC Chapter 1 [1.40] carve-out — generally out of scope)</label>
+        <label><input type="radio" name="role" value="unsure"> Unsure <span class="verify-flag">[VERIFY WITH LEGAL COUNSEL]</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend>Could the decision reasonably be expected to significantly affect an individual's rights or interests?</legend>
+      <p class="helper">"Significantly" means more than trivial, with the potential to considerably influence the individual's circumstances or outcomes. Effects may be adverse or beneficial. Vulnerability and children can change the assessment. Official examples include statutory benefits, contractual rights, access to a significant service or support, and some differential pricing or limits on employment opportunities.</p>
+      <div class="radio-col">
+        <label><input type="radio" name="significant" value="yes"> Yes</label>
+        <label><input type="radio" name="significant" value="no"> No</label>
+        <label><input type="radio" name="significant" value="depends"> It depends (e.g. for some vulnerable people)</label>
+        <label><input type="radio" name="significant" value="unsure"> Unsure <span class="verify-flag">[VERIFY WITH LEGAL COUNSEL]</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend>Is personal information about the individual used in the operation of the program for that decision?</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="piused" value="yes"> Yes</label>
+        <label><input type="radio" name="piused" value="no"> No</label>
+        <label><input type="radio" name="piused" value="unsure"> Unsure <span class="verify-flag">[VERIFY WITH LEGAL COUNSEL]</span></label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="item-oversight">Human oversight notes <span class="optional-tag">(optional)</span></label>
+      <textarea id="item-oversight" rows="2" maxlength="500" placeholder="Who reviews outputs? Is override realistically used? How integrated is the tool into the decision workflow?"></textarea>
+    </div>
+
+    <div class="field classification-preview" id="classification-preview" aria-live="polite"></div>
+
+    <div class="field">
+      <label class="standalone-check">
+        <input type="checkbox" id="item-include"> Include this item in the generated draft
+      </label>
+      <p class="helper" id="include-helper"></p>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" id="item-submit-btn">Add to inventory</button>
+      <button type="button" id="item-cancel-btn" hidden>Cancel edit</button>
+    </div>
+  </form>
+
+  <h3>Inventory</h3>
+  <div class="table-wrap" role="region" aria-label="Inventory table" tabindex="0">
+    <table id="inventory-table">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Decision</th>
+          <th scope="col">Classification</th>
+          <th scope="col">Include in draft</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="inventory-tbody"></tbody>
+    </table>
+    <p id="inventory-empty" class="empty-note">No items yet. Add your first system or tool above.</p>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section id="step-3" class="step-panel" aria-labelledby="step-3-heading" hidden>
+  <h2 id="step-3-heading">Step 3 — Draft privacy-policy disclosure</h2>
+  <p class="step-intro">This draft updates automatically as you change Steps 1–2. Review every <span class="verify-flag">[VERIFY WITH LEGAL COUNSEL]</span> flag before using it.</p>
+  <div class="step-controls-inline">
+    <button type="button" id="refresh-draft-btn">Generate / refresh draft</button>
+  </div>
+  <div id="draft-container" aria-live="polite"></div>
+</section>
+
+<!-- STEP 4 -->
+<section id="step-4" class="step-panel" aria-labelledby="step-4-heading" hidden>
+  <h2 id="step-4-heading">Step 4 — Worked examples</h2>
+  <p class="step-intro">Five realistic <strong>FICTIONAL</strong> examples. Loading an example replaces Steps 1–2 with example data, which then flows into the Step 3 draft. These are educational illustrations only and are not official OAIC examples.</p>
+
+  <div class="example-grid" id="example-grid"></div>
+
+  <button type="button" id="clear-all-btn" class="danger-btn">Clear all / start blank</button>
+</section>
+
+<!-- STEP 5 -->
+<section id="step-5" class="step-panel" aria-labelledby="step-5-heading" hidden>
+  <h2 id="step-5-heading">Step 5 — Export and local save</h2>
+  <p class="step-intro">Nothing you enter is uploaded anywhere. Everything stays on this device, in this browser tab, unless you choose to export or save it.</p>
+
+  <div class="export-grid">
+    <section class="export-card">
+      <h3>Print</h3>
+      <p>Print-friendly styling hides navigation and buttons, and prints the draft and inventory cleanly.</p>
+      <button type="button" id="print-btn">Print this page</button>
+    </section>
+
+    <section class="export-card">
+      <h3>Markdown</h3>
+      <p>Download the draft, inventory, notices and official source links as a Markdown file.</p>
+      <button type="button" id="export-md-btn">Export to Markdown (.md)</button>
+    </section>
+
+    <section class="export-card">
+      <h3>Copy draft</h3>
+      <p>Copy the generated draft text to your clipboard, ready to paste into a document.</p>
+      <button type="button" id="copy-draft-btn">Copy draft to clipboard</button>
+      <p id="copy-fallback-note" class="helper" hidden>Clipboard access was blocked by your browser. The draft text below has been selected — press Ctrl/Cmd+C to copy.</p>
+    </section>
+
+    <section class="export-card">
+      <h3>JSON backup</h3>
+      <p>Export the full assessment (screener answers and inventory) as JSON, or load a previously exported file.</p>
+      <button type="button" id="export-json-btn">Export JSON</button>
+      <label class="file-label" for="import-json-input">Load JSON from file
+        <input type="file" id="import-json-input" accept="application/json,.json">
+      </label>
+    </section>
+
+    <section class="export-card">
+      <h3>Save in this browser <span class="optional-tag">(optional)</span></h3>
+      <p>Save your in-progress assessment to this browser's local storage, so it is still here next time you open this page on this device. Nothing leaves your browser.</p>
+      <div class="button-row">
+        <button type="button" id="save-local-btn">Save to this browser</button>
+        <button type="button" id="load-local-btn">Load from this browser</button>
+        <button type="button" id="clear-local-btn" class="danger-btn">Delete locally saved data</button>
+      </div>
+      <p id="local-save-status" class="helper" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <div id="hidden-copy-target" class="sr-only" aria-hidden="true"></div>
+</section>
+
+</main>
+
+<div class="step-controls">
+  <button type="button" id="btn-prev">Back</button>
+  <span id="step-position" class="step-position">Step 1 of 5</span>
+  <button type="button" id="btn-next">Continue</button>
+</div>
+
+<footer class="site-footer">
+  <p class="footer-notice"><strong>Not legal advice.</strong> This tool does not determine compliance and is not OAIC, NDIA, or Australian Government endorsed. Built with AI assistance by The Steward, for Limitless Impact.</p>
+
+  <p class="footer-sources">Official sources: <a href="https://www.legislation.gov.au/C2024A00128/asmade" target="_blank" rel="noopener">Privacy and Other Legislation Amendment Act 2024 (Cth)</a> · <a href="https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information" target="_blank" rel="noopener">OAIC APP Guidelines, Chapter 1</a> · <a href="https://www.oaic.gov.au/__data/assets/pdf_file/0019/269011/OAIC-APP-1.7-1.9-Transparency-Obligation-Flowchart_v4.pdf" target="_blank" rel="noopener">OAIC Transparency Obligation Flowchart (PDF)</a> · <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business" target="_blank" rel="noopener">OAIC Small business page</a></p>
+
+  <p class="footer-license">Open source under the <a href="LICENSE">MIT licence</a>. <a href="https://github.com/limitlessImpact/app-disclosure-assistant" target="_blank" rel="noopener">Source code on GitHub</a>.</p>
+
+  <aside class="related-resource">
+    <p><strong>Related optional resource:</strong> an editable A$19 workbook (inventory spreadsheet, drafting worksheet, checklists and worked examples) is planned for separate sale on Payhip. It is entirely optional and not required to use this free tool. The listing URL will be added here once the workbook is published.</p>
+  </aside>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
